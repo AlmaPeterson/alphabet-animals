@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alphabet Animals</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e6f6e4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alphabet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home" class="screen">
+  <h1>Alphabet Animals</h1>
+  <p id="wins" hidden></p>
+  <button id="continue" class="big" hidden></button>
+  <button id="new" class="big">Play</button>
+  <p id="offline" class="small" role="status"></p>
+  <button id="update" hidden>Check for updates</button>
+</main>
+
+<main id="play" class="screen" hidden>
+  <header>
+    <button id="quit">Home</button>
+    <div id="progress" role="img"></div>
+  </header>
+  <p id="message" role="status"></p>
+  <section id="learn">
+    <div id="cards"></div>
+    <button id="ready" class="big">I’m ready!</button>
+  </section>
+  <section id="board">
+    <div id="letters" class="column"></div>
+    <div id="animals" class="column"></div>
+    <svg id="lines" aria-hidden="true"></svg>
+  </section>
+</main>
+
+<div id="overlay" hidden>
+  <div role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+    <img id="overlay-picture" alt="">
+    <h2 id="overlay-title"></h2>
+    <p id="overlay-text"></p>
+    <button id="overlay-button" class="big"></button>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

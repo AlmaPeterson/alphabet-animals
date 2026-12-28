@@ -1,0 +1,5 @@
+- Plain JS offline web app, no dependencies. Keep rules in `public/game.js`, separate from the screen code.
+- Run `npm run build` after any change in `public/`, then `npm test`.
+- Nothing may load from the internet while playing.
+- Shares a web address with Word Match: keep the `alphabet-animals-` prefix on caches and saved data.
+- One short note per meaningful choice in `docs/decisions/`.

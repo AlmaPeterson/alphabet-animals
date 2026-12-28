@@ -1,0 +1,12 @@
+{
+  "name": "alphabet-animals",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npm run build && python3 -m http.server 8081 -d public",
+    "build": "node scripts/make-precache.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22" }
+}
