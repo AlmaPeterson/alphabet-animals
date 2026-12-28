@@ -138,9 +138,9 @@ function select(choice) {
   }
 }
 
-function tap(choice) {
+function tap(choice, alreadySaid = false) {
   if (!$('overlay').hidden) return;
-  sayLetter(choice); // finished letters can still be heard
+  if (!alreadySaid) sayLetter(choice); // finished letters can still be heard
   if (isDone(choice)) return;
   if (selected && selected.side !== choice.side) {
     const first = selected;
@@ -242,7 +242,7 @@ function dropDrag(event) {
   const over = choiceAt(event.clientX, event.clientY);
   endDrag();
   ignoreClicksUntil = performance.now() + 80;
-  if (over === choice) return tap(choice); // slid around inside one tile
+  if (over === choice) return tap(choice, true); // slid around inside one tile
   select(null);
   if (target) connect(choice, target);
 }
