@@ -5,3 +5,5 @@
 - Not used: Sound City Reading (needs written permission), Read Naturally (does not allow use on websites), Phonics by Neuromancer (MIT, the fallback set).
 
 **Update, same day:** many animal names had a small "uh" in front ("a snake"). All 26 were remade, each checked with a speech recognizer for an extra sound at the start.
+
+**Update, same day:** the owner found "ant" quiet and flat. It was remade with more expression and a higher pitch, all names were set to the same loudness, and the quietest letter sounds (such as M, V, P) were raised.
