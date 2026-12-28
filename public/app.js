@@ -3,7 +3,7 @@ import { flags } from './flags.js';
 import { answer, deal, levels, newGame, restore, rules } from './game.js';
 import { alphabet, animals, artFor } from './letters.js';
 import { startOffline } from './offline.js';
-import { hush, say } from './voice.js';
+import { hush, saySound, sayWithAnimal } from './voice.js';
 
 const $ = (id) => document.getElementById(id);
 const LEVEL_KEY = 'alphabet-animals-level';
@@ -72,10 +72,10 @@ function showLearn() {
     const name = document.createElement('span');
     name.textContent = animals[letter];
     card.append(big, picture(letter), name);
-    card.addEventListener('click', () => say(letter, animals[letter]));
+    card.addEventListener('click', () => sayWithAnimal(letter));
     return card;
   }));
-  say(...levels[state.level].flatMap((letter) => [letter, animals[letter]]));
+  sayWithAnimal(...levels[state.level]);
 }
 
 function picture(letter) {
@@ -124,7 +124,7 @@ function fill(side, letters, decorate) {
 
 // ---- playing ----
 const isDone = (choice) => choice.tile.classList.contains('done');
-const sayLetter = (choice) => { if (choice.side === 'letters') say(choice.letter); };
+const sayLetter = (choice) => { if (choice.side === 'letters') saySound(choice.letter); };
 
 function select(choice) {
   if (selected) {
@@ -160,7 +160,7 @@ function connect(a, b) {
     playSound('wrong');
     for (const { tile } of [a, b]) tile.classList.add('wrong');
     timer = setTimeout(() => {
-      say(isFor(letter.letter));
+      sayWithAnimal(letter.letter);
       // Show the right answer, so a mistake teaches something.
       showOverlay(artFor(letter.letter), isFor(letter.letter), 'Good try! Let’s practice from A B C.', 'Start at A B C', showLearn);
     }, 800);

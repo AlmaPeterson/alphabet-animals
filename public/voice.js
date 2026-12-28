@@ -1,30 +1,55 @@
-// Reads letters aloud with the iPad's own voice, which works without internet.
+// Plays letter sounds and animal names from voice/. The files are saved for offline play.
+import { getAudio } from './feedback.js';
 import { flags } from './flags.js';
+import { animals } from './letters.js';
 
-const speech = window.speechSynthesis;
-const works = () => flags.voice && speech && window.SpeechSynthesisUtterance;
+const GAP = 0.18; // seconds between clips
+const clips = new Map(); // file name -> promise of decoded audio
+let playing = [];
+let turn = 0;
 
-function pickVoice() {
-  const english = speech.getVoices().filter((v) => v.lang.replace('_', '-').startsWith('en'));
-  const offline = english.filter((v) => v.localService);
-  return offline.find((v) => v.default) || offline.find((v) => v.lang.endsWith('US')) || offline[0] || null;
+// Older iPads only support the callback form of decodeAudioData.
+const decode = (audio, data) => new Promise((resolve, reject) => { audio.decodeAudioData(data, resolve, reject); });
+
+function clip(audio, name) {
+  if (!clips.has(name)) {
+    clips.set(name, fetch(`voice/${name}.mp3`)
+      .then((response) => { if (!response.ok) throw new Error(name); return response.arrayBuffer(); })
+      .then((data) => decode(audio, data))
+      .catch(() => { clips.delete(name); return null; })); // stay quiet, and try again next time
+  }
+  return clips.get(name);
 }
 
-export function say(...parts) {
-  if (!works()) return;
-  try {
-    if (speech.speaking || speech.pending) speech.cancel();
-    const voice = pickVoice();
-    for (const text of parts) {
-      const words = new SpeechSynthesisUtterance(text);
-      words.lang = 'en-US';
-      if (voice) words.voice = voice;
-      words.rate = 0.85;
-      speech.speak(words);
-    }
-  } catch { /* play on without the voice */ }
+const fileFor = {
+  sound: (letter) => `sound-${letter.toLowerCase()}`,
+  name: (letter) => `name-${animals[letter].replace(' ', '-')}`,
+};
+
+async function play(names, delay = 0) {
+  hush();
+  const mine = turn;
+  const audio = flags.voice && getAudio();
+  if (!audio) return;
+  const buffers = await Promise.all(names.map((name) => clip(audio, name)));
+  if (mine !== turn) return; // something else was tapped while loading
+  let when = audio.currentTime + delay;
+  for (const buffer of buffers.filter(Boolean)) {
+    const source = audio.createBufferSource();
+    source.buffer = buffer;
+    source.connect(audio.destination);
+    source.start(when);
+    playing.push(source);
+    when += buffer.duration + GAP;
+  }
 }
+
+export const saySound = (letter) => play([fileFor.sound(letter)]);
+// "b ... bear" for each letter
+export const sayWithAnimal = (...letters) => play(letters.flatMap((l) => [fileFor.sound(l), fileFor.name(l)]));
 
 export function hush() {
-  try { if (works()) speech.cancel(); } catch { /* nothing to stop */ }
+  turn += 1;
+  for (const source of playing) { try { source.stop(); } catch { /* already finished */ } }
+  playing = [];
 }

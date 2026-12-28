@@ -20,14 +20,23 @@ let audio = null;
 
 // iPads only allow sound after a touch, and pause it when the screen locks.
 function wakeAudio() {
-  if (!flags.sounds) return;
+  if (!flags.sounds && !flags.voice) return;
   try {
     const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!audio && Audio) audio = new Audio();
+    if (!audio && Audio) {
+      // Hearing the letters is the point of this game, so play them even in silent mode.
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
+      audio = new Audio();
+    }
     if (audio && audio.state !== 'running') audio.resume()?.catch(() => {});
   } catch { /* play on without sound */ }
 }
 for (const type of ['touchend', 'click', 'keydown']) window.addEventListener(type, wakeAudio, true);
+
+export function getAudio() {
+  wakeAudio();
+  return audio;
+}
 
 export function playSound(name) {
   wakeAudio();

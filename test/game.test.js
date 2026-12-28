@@ -13,6 +13,14 @@ test('every letter has an animal that starts with it, and a picture', () => {
   }
 });
 
+test('every letter has a recorded sound and animal name', () => {
+  for (const letter of alphabet) {
+    for (const file of [`sound-${letter.toLowerCase()}`, `name-${animals[letter].replace(' ', '-')}`]) {
+      assert.ok(existsSync(new URL(`../public/voice/${file}.mp3`, import.meta.url)), file);
+    }
+  }
+});
+
 test('levels are ABC, DEF ... VWX, YZ', () => {
   assert.equal(levels.map((l) => l.join('')).join(' '), 'ABC DEF GHI JKL MNO PQR STU VWX YZ');
 });

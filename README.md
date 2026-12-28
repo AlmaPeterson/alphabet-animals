@@ -12,6 +12,7 @@ Needs Node 22+ and Python 3. There is nothing to install.
 
 ## Change the game
 - Animals: `public/letters.js`, pictures in `public/art/` (drawn by `python3 scripts/draw_art.py`)
+- Voice: replace any `public/voice/sound-a.mp3` or `name-ant.mp3` with your own recording of the same name
 - Letters per level and tests per level: `rules` in `public/game.js`
 - Turn features off: `public/flags.js`
 
@@ -23,4 +24,4 @@ Address: https://almapeterson.github.io/alphabet-animals/ (published from `main`
 To update, tap **Check for updates** on the home screen. To roll back, publish the earlier commit.
 
 ## How it fits together
-`letters.js` (content) and `game.js` (rules, no screen code) feed `app.js` (screen and taps). `voice.js` speaks, `feedback.js` makes sounds and confetti, `offline.js` and `sw.js` handle offline play and updates. All pictures are our own drawings. Started from the sister game, Word Match.
+`letters.js` (content) and `game.js` (rules, no screen code) feed `app.js` (screen and taps). `voice.js` plays the letter sounds and animal names in `public/voice/`, `feedback.js` makes sounds and confetti, `offline.js` and `sw.js` handle offline play and updates. All pictures are our own drawings. The voice was made with Kokoro (Apache 2.0). Started from the sister game, Word Match.
